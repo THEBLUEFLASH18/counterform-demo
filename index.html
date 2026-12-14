@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <title>Counterform · Formation lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="shell bar">
+    <div class="brand"><svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true">
+      <path fill="currentColor" d="M10 2h28l-5 7H15L8 23h17l-4 7H0zM18 13h14l-4 6H15z"/>
+    </svg>Counterform</div>
+    <span class="source">Local simulation &nbsp; / &nbsp; No live AI</span>
+  </div>
+</header>
+<main class="shell">
+  <section class="setup" aria-label="Tactical setup">
+    <div><div class="eyebrow">Squad tactics</div><h1>Formation lab</h1></div>
+    <div class="options">
+      <label>Starting shape<select id="start"></select></label>
+      <button id="swap" aria-label="Swap formations" title="Swap formations">⇄</button>
+      <label>Target shape<select id="end"></select></label>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="board" aria-label="Tactical board">
+      <div class="legend">
+        <span><i></i>New role</span><span><i class="white"></i>Same role</span>
+        <span class="attack">Attack &nbsp; ⟶</span>
+      </div>
+      <svg viewBox="0 0 800 512" id="pitch" role="img" aria-label="Soccer pitch with the eleven numbered players">
+        <defs>
+          <pattern id="turf" width="125" height="512" patternUnits="userSpaceOnUse" x="25">
+            <rect width="62.5" height="512" fill="#ffffff" opacity=".035"/>
+          </pattern>
+          <linearGradient id="grass" x2="0.7" y2="1">
+            <stop stop-color="#21594d"/><stop offset="1" stop-color="#133f38"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="512" fill="url(#grass)"/>
+        <rect width="800" height="512" fill="url(#turf)"/>
+        <g stroke="#c6fbe0" fill="none" stroke-width="1.8" opacity=".46">
+          <rect x="25" y="23" width="750" height="466"/>
+          <path d="M400 23V489"/>
+          <circle cx="400" cy="256" r="64"/><circle cx="400" cy="256" r="2" fill="#fff"/>
+          <g id="penalty">
+            <path d="M25 119H143V393H25M25 194H65V318H25M25 228H14V284H25M143 205Q192 256 143 307M25 36Q38 36 38 23M25 476Q38 476 38 489"/>
+            <circle cx="103" cy="256" r="2" fill="#fff"/>
+          </g>
+          <use href="#penalty" transform="translate(800 0) scale(-1 1)"/>
+        </g>
+        <g id="paths"></g><g id="players"></g>
+      </svg>
+      <div class="playback">
+        <button id="play">▶ Replay</button>
+        <input id="time" type="range" min="0" max="100" value="100" aria-label="Formation transition">
+        <output for="time" id="progress">100%</output>
+      </div>
+    </section>
+    <aside>
+      <div class="title"><h2>Role changes</h2><b id="total"></b></div>
+      <p>Check these assignments for player fit before making the switch.</p>
+      <div id="changes"></div>
+      <div class="audit">
+        <strong id="status" role="status" aria-live="polite"></strong>
+        <p id="message"></p>
+        <button id="challenge">Test a duplicate role</button>
+      </div>
+    </aside>
+  </div>
+  <footer>Illustrative squad &nbsp; / &nbsp; 20 formations <span>Coordinates show planned movement only.</span></footer>
+</main>
+</body>
+</html>
